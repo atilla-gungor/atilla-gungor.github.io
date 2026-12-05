@@ -1192,6 +1192,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .legal-page-section {
   padding: 3.5rem 0 5rem;
   background-color: var(--bg-light);
+  overflow-x: clip;
 }
 
 .legal-card {
@@ -1200,6 +1201,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius: var(--radius-md);
   padding: 2.25rem;
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .legal-card h1 {
@@ -1214,22 +1218,52 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   margin-top: 1.75rem;
 }
 
-.legal-card table {
+/* Mobil Uyumlu Tablo Sarmalayıcı */
+.table-responsive {
   width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0;
-  font-size: 0.92rem;
-}
-
-.legal-card th, .legal-card td {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.25rem 0;
   border: 1px solid var(--border-color);
-  padding: 0.7rem;
-  text-align: left;
+  border-radius: var(--radius-sm);
 }
 
-.legal-card th {
-  background-color: var(--bg-muted);
-  color: var(--color-navy);
+.legal-card .table-responsive table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.legal-card .table-responsive th,
+.legal-card .table-responsive td {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  overflow-wrap: anywhere;
+}
+
+.legal-card .table-responsive th:last-child,
+.legal-card .table-responsive td:last-child {
+  border-right: none;
+}
+
+.legal-card .table-responsive tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 599px) {
+  .legal-card {
+    padding: 1.35rem;
+  }
+
+  .legal-card .table-responsive table {
+    min-width: 460px;
+    font-size: 0.84rem;
+  }
 }
 
 /* ==========================================================================
