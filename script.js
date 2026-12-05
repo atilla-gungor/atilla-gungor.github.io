@@ -5,7 +5,7 @@
  * 2. Sıkça Sorulan Sorular (Akordeon)
  * 3. Hizmet Kartlarından İletişim Formuna Konu Aktarımı
  * 4. Formspree AJAX (Fetch) Gönderimi, Doğrulama ve Honeypot Kontrolü
- * 5. Yukarı Çık Butonu ve Kaydırma Tepkisi
+ * 5. Yukarı Çık Butonu & #top Bağlantılarında En Üste Kaydırma
  * 6. Google Consent Mode v2 & Dinamik GA4 Yükleyici
  */
 
@@ -21,8 +21,6 @@
 
   function loadGoogleAnalytics() {
     if (gaScriptLoaded || !GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === 'G-XXXXXXXXXX') {
-      // Yer tutucu kimlik aktifken dışarıya gereksiz ağ isteği atmaz;
-      // Gerçek G-XXXX kodunu girdiğinizde otomatik yüklenir.
       if (GA_MEASUREMENT_ID === 'G-XXXXXXXXXX') return;
     }
     gaScriptLoaded = true;
@@ -113,7 +111,6 @@
       menuBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Menü bağlantılarına tıklanınca mobil menüyü kapat
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         nav.classList.remove('is-open');
@@ -136,7 +133,6 @@
       btn.addEventListener('click', function () {
         const isExpanded = btn.getAttribute('aria-expanded') === 'true';
 
-        // Diğer açık öğeleri kapat
         items.forEach(function (otherItem) {
           const otherBtn = otherItem.querySelector('.faq-question');
           const otherAns = otherItem.querySelector('.faq-answer');
@@ -148,7 +144,6 @@
           }
         });
 
-        // Seçili öğeyi aç/kapat
         if (!isExpanded) {
           btn.setAttribute('aria-expanded', 'true');
           answer.hidden = false;
@@ -206,7 +201,6 @@
         statusBox.className = 'form-status';
       }
 
-      // Honeypot kontrolü (bot doldurduysa sessizce dur)
       const honeypot = document.getElementById('website_url');
       if (honeypot && honeypot.value.trim() !== '') {
         return;
@@ -250,7 +244,6 @@
 
       if (!isValid) return;
 
-      // Gönderim durumu
       const originalBtnText = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Gönderiliyor...';
@@ -285,10 +278,22 @@
   }
 
   /* ========================================================================
-     6. YUKARI ÇIK BUTONU & KAYDIRMA KONTROLÜ
+     6. YUKARI ÇIK BUTONU & #top BAĞLANTILARI
      ======================================================================== */
   function initScrollControls() {
     const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const topLinks = document.querySelectorAll('a[href="#top"]');
+
+    topLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    });
+
     if (!scrollTopBtn) return;
 
     function toggleScrollBtn() {
