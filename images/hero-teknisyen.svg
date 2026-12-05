@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" role="img" aria-label="Elektrik, güvenlik kamerası ve fiber internet teknik servis illüstrasyonu">
+  <rect width="600" height="440" rx="24" fill="#f1f5f9" />
+  <circle cx="480" cy="90" r="110" fill="#e2e8f0" opacity="0.6" />
+  <circle cx="110" cy="360" r="90" fill="#ffedd5" opacity="0.7" />
+  
+  
+  <rect x="70" y="65" width="460" height="310" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  
+  
+  <rect x="70" y="65" width="460" height="44" rx="18" fill="#0f2544" />
+  <rect x="70" y="90" width="460" height="19" fill="#0f2544" />
+  <circle cx="96" cy="87" r="6" fill="#f97316" />
+  <circle cx="116" cy="87" r="6" fill="#facc15" />
+  <circle cx="136" cy="87" r="6" fill="#22c55e" />
+  <text x="160" y="92" font-family="sans-serif" font-size="13" font-weight="600" fill="#ffffff">7/24 Teknik Servis &amp; Arıza Müdahale Sistemi</text>
+
+  
+  
+  <rect x="95" y="135" width="125" height="150" rx="12" fill="#f8fafc" stroke="#e2e8f0" />
+  <circle cx="157" cy="180" r="24" fill="#ffedd5" />
+  <path d="M160 166 L149 182 H157 L155 195 L166 179 H158 Z" fill="#ea580c" />
+  <text x="157" y="226" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f2544">Elektrik</text>
+  <text x="157" y="246" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">Arıza &amp; Tesisat</text>
+  <rect x="122" y="260" width="70" height="8" rx="4" fill="#cbd5e1" />
+
+  
+  <rect x="237" y="135" width="125" height="150" rx="12" fill="#f8fafc" stroke="#e2e8f0" />
+  <circle cx="300" cy="180" r="24" fill="#dbeafe" />
+  <path d="M300 166 L313 171 V181 C313 189 307 194 300 197 C293 194 287 189 287 181 V171 Z" fill="#0f2544" />
+  <text x="300" y="226" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f2544">Güvenlik</text>
+  <text x="300" y="246" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">Kamera &amp; Alarm</text>
+  <rect x="265" y="260" width="70" height="8" rx="4" fill="#cbd5e1" />
+
+  
+  <rect x="380" y="135" width="125" height="150" rx="12" fill="#f8fafc" stroke="#e2e8f0" />
+  <circle cx="442" cy="180" r="24" fill="#dcfce7" />
+  <path d="M430 178 A16 16 0 0 1 454 178 M434 183 A10 10 0 0 1 450 183" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="442" cy="189" r="3" fill="#16a34a" />
+  <text x="442" y="226" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f2544">Fiber İnternet</text>
+  <text x="442" y="246" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">Kablo &amp; Kurulum</text>
+  <rect x="407" y="260" width="70" height="8" rx="4" fill="#cbd5e1" />
+
+  
+  <rect x="95" y="305" width="410" height="44" rx="10" fill="#0f2544" />
+  <text x="300" y="332" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#ffffff">Kadıköy'den Gebze'ye Kesintisiz Teknik Destek</text>
+</svg>

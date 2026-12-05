@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220" role="img" aria-label="Güvenlik kamerası, CCTV ve alarm sistemleri görseli">
+  <rect width="400" height="220" fill="#162e52" />
+  <circle cx="200" cy="110" r="64" fill="#1e40af" />
+  <path d="M200 72 L232 85 V110 C232 130 218 143 200 150 C182 143 168 130 168 110 V85 Z" fill="#f97316" />
+  <path d="M190 110 L197 117 L212 101" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="200" y="196" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#e2e8f0">Kamera, CCTV &amp; Alarm</text>
+</svg>
