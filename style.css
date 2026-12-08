@@ -329,7 +329,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 /* ==========================================================================
-   HERO BÖLÜMÜ & BÜYÜK KURUMSAL SLAYT (SLIDER)
+   HERO BÖLÜMÜ & BÜYÜK HAREKETLİ KURUMSAL SLAYT (SLIDER)
    ========================================================================== */
 .hero-section {
   background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-light) 100%);
