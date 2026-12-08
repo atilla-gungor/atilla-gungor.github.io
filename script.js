@@ -2,11 +2,12 @@
  * ATİLLA GÜNGÖR (atillagungor.com) - ANA JAVASCRIPT DOSYASI
  * Özellikler:
  * 1. Mobil Hamburger Menü Kontrolü
- * 2. Sıkça Sorulan Sorular (Akordeon)
- * 3. Hizmet Kartlarından İletişim Formuna Konu Aktarımı
- * 4. Formspree AJAX (Fetch) Gönderimi, Doğrulama ve Honeypot Kontrolü
- * 5. Yukarı Çık Butonu & #top Bağlantılarında En Üste Kaydırma
- * 6. Google Consent Mode v2 & Dinamik GA4 Yükleyici
+ * 2. Kurumsal Slayt (Slider) Kontrolü ve Otomatik Geçiş
+ * 3. Sıkça Sorulan Sorular (Akordeon)
+ * 4. Hizmet Kartlarından İletişim Formuna Konu Aktarımı
+ * 5. Formspree AJAX (Fetch) Gönderimi, Doğrulama ve Honeypot Kontrolü
+ * 6. Yukarı Çık Butonu & #top Bağlantılarında En Üste Kaydırma
+ * 7. Google Consent Mode v2 & Dinamik GA4 Yükleyici
  */
 
 (function () {
@@ -15,7 +16,7 @@
   /* ========================================================================
      1. GOOGLE ANALYTICS 4 & CONSENT MODE V2 YÖNETİMİ
      ======================================================================== */
-  const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'; // Gerçek GA4 Ölçüm Kimliğinizle değiştirin
+  const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
   const CONSENT_STORAGE_KEY = 'ag_cookie_consent_v1';
   let gaScriptLoaded = false;
 
@@ -120,7 +121,82 @@
   }
 
   /* ========================================================================
-     3. SIKÇA SORULAN SORULAR (AKORDEON)
+     3. KURUMSAL SLAYT (SLIDER) KONTROLÜ
+     ======================================================================== */
+  function initCorporateSlider() {
+    const slider = document.getElementById('corporateSlider');
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll('.slider-slide');
+    const dots = slider.querySelectorAll('.slider-dot');
+    const prevBtn = document.getElementById('sliderPrev');
+    const nextBtn = document.getElementById('sliderNext');
+    if (!slides.length) return;
+
+    let currentIndex = 0;
+    let autoPlayTimer = null;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function goToSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+
+      slides.forEach(function (slide, idx) {
+        slide.classList.toggle('is-active', idx === currentIndex);
+      });
+
+      dots.forEach(function (dot, idx) {
+        const active = idx === currentIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function startAutoPlay() {
+      if (prefersReducedMotion) return;
+      stopAutoPlay();
+      autoPlayTimer = window.setInterval(function () {
+        goToSlide(currentIndex + 1);
+      }, 4500);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        window.clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        goToSlide(currentIndex - 1);
+        startAutoPlay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        goToSlide(currentIndex + 1);
+        startAutoPlay();
+      });
+    }
+
+    dots.forEach(function (dot, idx) {
+      dot.addEventListener('click', function () {
+        goToSlide(idx);
+        startAutoPlay();
+      });
+    });
+
+    slider.addEventListener('mouseenter', stopAutoPlay);
+    slider.addEventListener('mouseleave', startAutoPlay);
+    slider.addEventListener('focusin', stopAutoPlay);
+    slider.addEventListener('focusout', startAutoPlay);
+
+    startAutoPlay();
+  }
+
+  /* ========================================================================
+     4. SIKÇA SORULAN SORULAR (AKORDEON)
      ======================================================================== */
   function initFaqAccordion() {
     const items = document.querySelectorAll('.faq-item');
@@ -154,7 +230,7 @@
   }
 
   /* ========================================================================
-     4. HİZMET KARTINDAN FORMA KONU AKTARIMI
+     5. HİZMET KARTINDAN FORMA KONU AKTARIMI
      ======================================================================== */
   function initServicePrefill() {
     const links = document.querySelectorAll('.service-cta-link[data-subject]');
@@ -172,7 +248,7 @@
   }
 
   /* ========================================================================
-     5. İLETİŞİM FORMU DOĞRULAMA & FORMSPREE AJAX GÖNDERİMİ
+     6. İLETİŞİM FORMU DOĞRULAMA & FORMSPREE AJAX GÖNDERİMİ
      ======================================================================== */
   function initContactForm() {
     const form = document.getElementById('contactForm');
@@ -233,7 +309,7 @@
       }
 
       if (!message.value.trim()) {
-        setError('message', 'Lütfen mesajınızı ve ilçe bilgisini yazınız.');
+        setError('message', 'Lütfen mesajınızı, semt ve ilçe bilgisini yazınız.');
         isValid = false;
       }
 
@@ -260,14 +336,14 @@
 
         if (response.ok) {
           form.reset();
-          statusBox.textContent = 'Mesajınız başarıyla alındı. En kısa sürede sizinle iletişime geçeceğiz.';
+          statusBox.textContent = 'Mesajınız başarıyla alındı. En kısa sürede +90 507 690 00 18 veya e-posta üzerinden sizinle iletişime geçeceğiz.';
           statusBox.classList.add('is-success');
           statusBox.hidden = false;
         } else {
           throw new Error('Sunucu hatası');
         }
       } catch (err) {
-        statusBox.textContent = 'Gönderim sırasında bir hata oluştu. Lütfen +90 553 318 83 79 numaralı telefondan doğrudan ulaşınız.';
+        statusBox.textContent = 'Gönderim sırasında bir hata oluştu. Lütfen +90 507 690 00 18 numaralı telefondan doğrudan ulaşınız.';
         statusBox.classList.add('is-error');
         statusBox.hidden = false;
       } finally {
@@ -278,7 +354,7 @@
   }
 
   /* ========================================================================
-     6. YUKARI ÇIK BUTONU & #top BAĞLANTILARI
+     7. YUKARI ÇIK BUTONU & #top BAĞLANTILARI
      ======================================================================== */
   function initScrollControls() {
     const scrollTopBtn = document.getElementById('scrollTopBtn');
@@ -321,6 +397,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initCookieConsent();
     initMobileMenu();
+    initCorporateSlider();
     initFaqAccordion();
     initServicePrefill();
     initContactForm();
