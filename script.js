@@ -1,21 +1,10 @@
 /**
  * ATİLLA GÜNGÖR (atillagungor.com) - ANA JAVASCRIPT DOSYASI
- * Özellikler:
- * 1. Mobil Hamburger Menü Kontrolü
- * 2. Kurumsal Slayt (Slider) Kontrolü ve Otomatik Geçiş
- * 3. Sıkça Sorulan Sorular (Akordeon)
- * 4. Hizmet Kartlarından İletişim Formuna Konu Aktarımı
- * 5. Formspree AJAX (Fetch) Gönderimi, Doğrulama ve Honeypot Kontrolü
- * 6. Yukarı Çık Butonu & #top Bağlantılarında En Üste Kaydırma
- * 7. Google Consent Mode v2 & Dinamik GA4 Yükleyici
  */
 
 (function () {
   'use strict';
 
-  /* ========================================================================
-     1. GOOGLE ANALYTICS 4 & CONSENT MODE V2 YÖNETİMİ
-     ======================================================================== */
   const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
   const CONSENT_STORAGE_KEY = 'ag_cookie_consent_v1';
   let gaScriptLoaded = false;
@@ -99,9 +88,6 @@
     });
   }
 
-  /* ========================================================================
-     2. MOBİL HAMBURGER MENÜ
-     ======================================================================== */
   function initMobileMenu() {
     const menuBtn = document.getElementById('mobileMenuBtn');
     const nav = document.getElementById('primaryNav');
@@ -121,13 +107,14 @@
   }
 
   /* ========================================================================
-     3. KURUMSAL SLAYT (SLIDER) KONTROLÜ
+     HAREKETLİ KURUMSAL SLAYT (YATAY KAYDIRMA + OTOMATİK GEÇİŞ)
      ======================================================================== */
   function initCorporateSlider() {
     const slider = document.getElementById('corporateSlider');
-    if (!slider) return;
+    const track = document.getElementById('sliderTrack');
+    if (!slider || !track) return;
 
-    const slides = slider.querySelectorAll('.slider-slide');
+    const slides = track.querySelectorAll('.slider-slide');
     const dots = slider.querySelectorAll('.slider-dot');
     const prevBtn = document.getElementById('sliderPrev');
     const nextBtn = document.getElementById('sliderNext');
@@ -139,9 +126,12 @@
 
     function goToSlide(index) {
       currentIndex = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
       slides.forEach(function (slide, idx) {
-        slide.classList.toggle('is-active', idx === currentIndex);
+        const active = idx === currentIndex;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
       });
 
       dots.forEach(function (dot, idx) {
@@ -156,7 +146,7 @@
       stopAutoPlay();
       autoPlayTimer = window.setInterval(function () {
         goToSlide(currentIndex + 1);
-      }, 4500);
+      }, 4200);
     }
 
     function stopAutoPlay() {
@@ -192,12 +182,10 @@
     slider.addEventListener('focusin', stopAutoPlay);
     slider.addEventListener('focusout', startAutoPlay);
 
+    goToSlide(0);
     startAutoPlay();
   }
 
-  /* ========================================================================
-     4. SIKÇA SORULAN SORULAR (AKORDEON)
-     ======================================================================== */
   function initFaqAccordion() {
     const items = document.querySelectorAll('.faq-item');
     items.forEach(function (item) {
@@ -229,9 +217,6 @@
     });
   }
 
-  /* ========================================================================
-     5. HİZMET KARTINDAN FORMA KONU AKTARIMI
-     ======================================================================== */
   function initServicePrefill() {
     const links = document.querySelectorAll('.service-cta-link[data-subject]');
     const subjectInput = document.getElementById('subject');
@@ -247,9 +232,6 @@
     });
   }
 
-  /* ========================================================================
-     6. İLETİŞİM FORMU DOĞRULAMA & FORMSPREE AJAX GÖNDERİMİ
-     ======================================================================== */
   function initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
@@ -353,9 +335,6 @@
     });
   }
 
-  /* ========================================================================
-     7. YUKARI ÇIK BUTONU & #top BAĞLANTILARI
-     ======================================================================== */
   function initScrollControls() {
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     const topLinks = document.querySelectorAll('a[href="#top"]');
@@ -391,9 +370,6 @@
     });
   }
 
-  /* ========================================================================
-     BAŞLATICI
-     ======================================================================== */
   document.addEventListener('DOMContentLoaded', function () {
     initCookieConsent();
     initMobileMenu();
