@@ -176,21 +176,21 @@
           <div class="corporate-slider" id="corporateSlider" role="region" aria-roledescription="carousel" aria-label="Kurumsal Hizmet Slaytları">
             <div class="slider-track" id="sliderTrack">
               <div class="slider-slide is-active">
-                <img src="/images/a.jpg" alt="Elektrik Arıza ve Tesisat - Pano kontrolü ve arıza tespiti" width="800" height="450">
-                <div class="slider-caption">
-                  <strong>Elektrik Arıza ve Tesisat</strong>
-                  <span>7/24 sigorta, kaçak akım, pano ve komple tesisat çözümleri</span>
-                </div>
-              </div>
-              <div class="slider-slide">
-                <img src="/images/hizmet-guvenlik.jpg" alt="Kamera, CCTV ve Alarm Sistemleri - IP kamera ve merkezi izleme" width="800" height="450" loading="lazy">
+                <img src="/images/hizmet-guvenlik.jpg" alt="Kamera, CCTV ve Alarm Sistemleri - IP kamera ve merkezi izleme" width="720" height="540">
                 <div class="slider-caption">
                   <strong>Kamera, CCTV ve Alarm Sistemleri</strong>
                   <span>DVR/NVR kayıt, mobil uzaktan izleme ve hırsız alarm kurulumu</span>
                 </div>
               </div>
               <div class="slider-slide">
-                <img src="/images/hizmet-fiber.jpg" alt="Fiber İnternet Arıza ve Montaj - Optik kablo ve ağ altyapısı" width="800" height="450" loading="lazy">
+                <img src="/images/hizmet-elektrik.jpg" alt="Elektrik Arıza ve Tesisat - Pano kontrolü ve arıza tespiti" width="720" height="540" loading="lazy">
+                <div class="slider-caption">
+                  <strong>Elektrik Arıza ve Tesisat</strong>
+                  <span>7/24 sigorta, kaçak akım, pano ve komple tesisat çözümleri</span>
+                </div>
+              </div>
+              <div class="slider-slide">
+                <img src="/images/hizmet-fiber.jpg" alt="Fiber İnternet Arıza ve Montaj - Optik kablo ve ağ altyapısı" width="720" height="540" loading="lazy">
                 <div class="slider-caption">
                   <strong>Fiber İnternet Arıza ve Montaj</strong>
                   <span>Fiber kablo çekimi, kopukluk onarımı ve modem altyapı desteği</span>
@@ -202,8 +202,8 @@
             <button type="button" class="slider-btn slider-next" id="sliderNext" aria-label="Sonraki slayt">&rsaquo;</button>
 
             <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Slayt seçimi">
-              <button type="button" class="slider-dot is-active" aria-label="1. Slayt: Elektrik Arıza ve Tesisat" aria-selected="true"></button>
-              <button type="button" class="slider-dot" aria-label="2. Slayt: Kamera, CCTV ve Alarm Sistemleri" aria-selected="false"></button>
+              <button type="button" class="slider-dot is-active" aria-label="1. Slayt: Kamera, CCTV ve Alarm Sistemleri" aria-selected="true"></button>
+              <button type="button" class="slider-dot" aria-label="2. Slayt: Elektrik Arıza ve Tesisat" aria-selected="false"></button>
               <button type="button" class="slider-dot" aria-label="3. Slayt: Fiber İnternet Arıza ve Montaj" aria-selected="false"></button>
             </div>
           </div>
@@ -224,8 +224,8 @@
           <!-- KATEGORİ 1: ELEKTRİK ARIZA VE TESİSAT -->
           <article class="service-category-card" id="hizmet-elektrik">
             <div class="service-card-media">
-              <img src="/images/hizmet-elektrik.svg" alt="Elektrik Arıza ve Tesisat - Pano bakımı ve kablo ölçümü" width="100" height="100" loading="lazy">
               <span class="service-badge">01 • Elektrik Arıza ve Tesisat</span>
+              <img src="/images/hizmet-elektrik.jpg" alt="Elektrik Arıza ve Tesisat - Pano bakımı ve kablo ölçümü" width="400" height="240" loading="lazy">
             </div>
             <div class="service-card-body">
               <h3>Elektrik Arıza ve Tesisat</h3>
@@ -258,8 +258,8 @@
           <!-- KATEGORİ 2: KAMERA, CCTV VE ALARM SİSTEMLERİ -->
           <article class="service-category-card" id="hizmet-guvenlik">
             <div class="service-card-media">
-              <img src="/images/hizmet-guvenlik.svg" alt="Kamera, CCTV ve Alarm Sistemleri - Güvenlik kamerası ve izleme ekranları" width="400" height="225" loading="lazy">
               <span class="service-badge">02 • Kamera, CCTV ve Alarm Sistemleri</span>
+              <img src="/images/hizmet-guvenlik.jpg" alt="Kamera, CCTV ve Alarm Sistemleri - Güvenlik kamerası ve izleme ekranları" width="400" height="240" loading="lazy">
             </div>
             <div class="service-card-body">
               <h3>Kamera, CCTV ve Alarm Sistemleri</h3>
@@ -298,8 +298,8 @@
           <!-- KATEGORİ 3: FİBER İNTERNET ARIZA VE MONTAJ -->
           <article class="service-category-card" id="hizmet-fiber">
             <div class="service-card-media">
-              <img src="/images/hizmet-fiber.svg" alt="Fiber İnternet Arıza ve Montaj - Fiber optik kablolama ve ağ testi" width="400" height="225" loading="lazy">
               <span class="service-badge">03 • Fiber İnternet Arıza ve Montaj</span>
+              <img src="/images/hizmet-fiber.jpg" alt="Fiber İnternet Arıza ve Montaj - Fiber optik kablolama ve ağ testi" width="400" height="240" loading="lazy">
             </div>
             <div class="service-card-body">
               <h3>Fiber İnternet Arıza ve Montaj</h3>
@@ -386,26 +386,34 @@
 
         <div class="process-grid">
           <div class="process-step">
-            <div class="step-number">01
-            <h3>Arayın</h3></div>
+            <div class="process-step-header">
+              <span class="step-number">01</span>
+              <h3>Arayın</h3>
+            </div>
             <p>+90 507 690 00 18 numarasından telefon veya WhatsApp ile 7/24 ulaşarak arıza ya da kurulum talebinizi iletin.</p>
           </div>
 
           <div class="process-step">
-            <div class="step-number">02</div>
-            <h3>Keşif</h3>
+            <div class="process-step-header">
+              <span class="step-number">02</span>
+              <h3>Keşif</h3>
+            </div>
             <p>Adresinizde uygun ölçüm ve test ekipmanlarıyla arıza noktasını belirleyelim veya keşif planlaması yapalım.</p>
           </div>
 
           <div class="process-step">
-            <div class="step-number">03</div>
-            <h3>Çözüm</h3>
+            <div class="process-step-header">
+              <span class="step-number">03</span>
+              <h3>Çözüm</h3>
+            </div>
             <p>Onayınız doğrultusunda elektrik, güvenlik veya fiber internet montaj/onarım işlemini temiz ve güvenli şekilde tamamlayalım.</p>
           </div>
 
           <div class="process-step">
-            <div class="step-number">04</div>
-            <h3>Garanti</h3>
+            <div class="process-step-header">
+              <span class="step-number">04</span>
+              <h3>Garanti</h3>
+            </div>
             <p>Sistem ve hat kontrollerini yaparak çalışır halde teslim edelim, işçilik garantimizle arkasında duralım.</p>
           </div>
         </div>
