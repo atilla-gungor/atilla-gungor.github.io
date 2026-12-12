@@ -103,6 +103,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 /* ==========================================================================
+   MOBİLDE BÖLÜNEN SERVİS BAŞLIĞI (AYRAÇ MOBİLDE GİZLİ)
+   ========================================================================== */
+.servis-basligi .masaustu-ayrac,
+.servis-basligi .alt-satir {
+  display: inline;
+}
+
+@media (max-width: 767.98px) {
+  .servis-basligi .masaustu-ayrac {
+    display: none;
+  }
+
+  .servis-basligi .alt-satir {
+    display: block;
+  }
+}
+
+/* ==========================================================================
    BUTONLAR
    ========================================================================== */
 .btn {
